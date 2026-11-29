@@ -1,0 +1,50 @@
+{
+  "name": "inumbers",
+  "productName": "iNumbers",
+  "version": "0.1.0",
+  "description": "교과서 PDF를 Numbers 시트로 배치하고, Claude·ChatGPT로 수업 문서와 활동지를 만드는 앱",
+  "author": "klimbim12",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "build:web": "node scripts/build-web.js"
+  },
+  "dependencies": {
+    "exceljs": "4.4.0",
+    "pdfjs-dist": "3.11.174"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "io.github.klimbim12.inumbers",
+    "artifactName": "iNumbers-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "package.json",
+      "node_modules/pdfjs-dist/build/pdf.min.js",
+      "node_modules/pdfjs-dist/build/pdf.worker.min.js",
+      "node_modules/exceljs/dist/exceljs.min.js"
+    ],
+    "mac": {
+      "category": "public.app-category.education",
+      "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }],
+      "identity": null
+    },
+    "dmg": { "title": "iNumbers" },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "iNumbers"
+    }
+  }
+}

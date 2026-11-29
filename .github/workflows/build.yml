@@ -32,7 +32,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install --omit=optional
+      - run: npm install
       - name: 맥 보안 검사(XProtect) 잠시 멈추기 — dmg 만들 때 hdiutil 오류 방지
         if: runner.os == 'macOS'
         run: |

@@ -33,18 +33,36 @@
     ],
     "mac": {
       "category": "public.app-category.education",
-      "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }],
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
       "identity": null
     },
-    "dmg": { "title": "iNumbers" },
+    "dmg": {
+      "title": "iNumbers"
+    },
     "win": {
-      "target": [{ "target": "nsis", "arch": ["x64"] }]
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
     },
     "nsis": {
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
       "shortcutName": "iNumbers"
-    }
+    },
+    "npmRebuild": false
   }
 }

@@ -8,12 +8,12 @@
 /* VOICE: 조용한 맥 앱 같은 작업 도구, 장식 없이 바로 쓰는 화면
    IDEA: 인쇄소의 판짜기 — 빈 칸 격자에 교과서 페이지를 앉히기
    PICTURE: 오른쪽 격자 캔버스가 그림, 고른 영역은 파란 테두리로 빛남
-   COLOUR and TYPE: 흰 바탕, 연보라 탭 띠, 파랑 #5874ef 강조 / IBM Plex Sans KR
+   COLOUR and TYPE: Numbers처럼 — 흰 바탕, 연회색 선, 초록 #3a9b4c 강조 / IBM Plex Sans KR
    LAYOUT: 왼쪽 페이지 목록, 오른쪽 문서·시트 탭과 캔버스, 아래 설정 띠와 버튼 */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#16171c);--pane:light-dark(#f7f7f9,#1d1f26);--ink:light-dark(#1b1c22,#e9eaf0);
---mute:light-dark(#757885,#9a9daa);--line:light-dark(#e2e3ea,#30323c);--blue:light-dark(#5874ef,#7d93ff);
---band:light-dark(#c9d1f4,#2c3358);--chip:light-dark(#d6dcf8,#333b66);--slot:light-dark(#f2f2f4,#262830);--field:light-dark(#f1f1f4,#24262e)}
+--mute:light-dark(#757885,#9a9daa);--line:light-dark(#e2e3ea,#30323c);--blue:light-dark(#3a9b4c,#4fc368);--green-soft:light-dark(#e3f3e6,#1f3a26);
+--band:light-dark(#ffffff,#1c1d22);--chip:light-dark(#f1f1f3,#2a2c33);--slot:light-dark(#f4f4f6,#25272e);--field:light-dark(#f3f3f5,#24262d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -54,7 +54,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .slot.pend img{opacity:.75}
 .dir{display:flex;gap:16px;flex-wrap:wrap}
 .dir button{border:2px solid var(--line);background:var(--field);border-radius:12px;padding:14px 18px 10px;display:grid;justify-items:center;gap:8px;font-size:15px}
-.dir button.on{border-color:var(--blue);background:light-dark(#eef1ff,#262c50)}
+.dir button.on{border-color:var(--blue);background:var(--green-soft)}
 .dir i{display:grid;grid-template-columns:repeat(2,40px);gap:8px;font-style:normal}
 .dir i b{height:40px;border-radius:8px;background:light-dark(#cfd0d6,#3d3f4a);color:#fff;display:grid;place-items:center;font-size:18px}
 .dir button.on i b{background:var(--blue)}
@@ -72,20 +72,20 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .split i{position:absolute;left:50%;top:-3px;width:48px;margin-left:-24px;height:5px;border-radius:3px;background:var(--blue);opacity:0;transition:opacity .15s}
 .split:hover i,.split.drag i,.split:focus-visible i{opacity:1}
 .split:focus-visible{outline:none}
-.bookbar{display:flex;align-items:center;background:var(--band)}
+.bookbar{display:flex;align-items:center;background:var(--band);border-bottom:1px solid var(--line)}
 .bookbar input{flex:1;height:100%;border:0;background:transparent;text-align:center;font-weight:500}
 .bookbar .ib{border-left:1px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.08));border-radius:0;width:56px;height:48px}
 .sheetbar{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:0 8px;overflow-x:auto}
 .sheetbar .ib{flex:none;border-right:1px solid var(--line);border-radius:0;width:56px}
 .stab{flex:none;height:34px;min-width:120px;padding:0 10px 0 16px;border:0;border-radius:8px;background:transparent;display:flex;align-items:center;gap:6px;justify-content:center}
-.stab.on{background:var(--chip);font-weight:500}
+.stab.on{background:var(--blue);color:#fff;font-weight:600}
 .stab input{width:110px;border:0;background:transparent;text-align:center}
 .stab .x{opacity:.55;font-size:15px;padding:0 4px}
 .stage{position:relative;overflow:auto;background:var(--bg);touch-action:none}
 .board{position:relative;margin:24px 34px;touch-action:none;user-select:none;-webkit-user-select:none}
 .slot{position:absolute;background:var(--slot);border:1px solid light-dark(#c9cad3,#3c3e49);overflow:hidden}
 .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;pointer-events:none}
-.slot.sel{border:2px solid var(--blue);background:light-dark(#e7ebff,#2a3160)}
+.slot.sel{border:2px solid var(--blue);background:var(--green-soft)}
 .slot .pl{position:absolute;left:4px;bottom:3px;font-size:11px;background:rgba(0,0,0,.55);color:#fff;padding:0 5px;border-radius:4px;pointer-events:none}
 .slot .x{position:absolute;top:3px;right:3px;width:24px;height:24px;border:0;border-radius:12px;background:rgba(0,0,0,.6);color:#fff;font-size:14px;display:none;padding:0}
 .slot:hover .x{display:block}
@@ -101,7 +101,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .settings h3{font-size:15px;font-weight:500;margin:0 0 10px}
 .lay{display:grid;gap:10px}
 .lay button{border:2px solid var(--line);background:var(--field);border-radius:10px;padding:10px 6px 6px;display:grid;justify-items:center;gap:4px;font-size:14px}
-.lay button.on{border-color:var(--blue);background:light-dark(#eef1ff,#262c50)}
+.lay button.on{border-color:var(--blue);background:var(--green-soft)}
 .lay svg{width:56px;height:34px}
 .f{display:flex;align-items:center;gap:10px;min-height:48px;background:var(--field);border-radius:10px;padding:0 12px 0 16px;margin-bottom:10px}
 .f label{flex:1}

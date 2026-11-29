@@ -9,11 +9,11 @@
 /* VOICE: 조용한 맥 앱, 교사의 생각을 먼저 듣는 동료
    IDEA: 교무실 책상 — 왼쪽 서랍(수업 목록), 가운데 대화, 오른쪽 펼친 수업 문서
    PICTURE: 대화 칸과 수업 문서가 나란히 놓인 작업 화면 자체
-   COLOUR and TYPE: 흰 바탕, 회색 서랍, 청록 #2f7a86 강조 / 시스템 고딕(Apple SD Gothic Neo)
+   COLOUR and TYPE: Numbers처럼 — 흰 바탕, 회색 서랍, 초록 #3a9b4c 강조 / 시스템 고딕(Apple SD Gothic Neo)
    LAYOUT: 사이드바 300px, 가운데 대화, 오른쪽 문서 패널, 시트 배치 화면은 같은 자리에서 전환 */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#1b1c1f);--side:light-dark(#ececec,#232427);--ink:light-dark(#1c1c1e,#ececee);--mute:light-dark(#86868b,#98989d);
---line:light-dark(#e3e3e6,#34353a);--teal:light-dark(#2f7a86,#5cb4c1);--teal-soft:light-dark(#e3f0f2,#1f3a3f);--field:light-dark(#f6f6f7,#26272b);--hover:light-dark(#dedee0,#2e2f34)}
+--line:light-dark(#e3e3e6,#34353a);--teal:light-dark(#3a9b4c,#4fc368);--teal-soft:light-dark(#e3f3e6,#1f3a26);--field:light-dark(#f6f6f7,#26272b);--hover:light-dark(#dedee0,#2e2f34)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -126,7 +126,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .sheet .pv{height:250px;overflow:hidden;background:#fafafa;position:relative;border-bottom:1px solid var(--line)}
 .sheet iframe{position:absolute;top:0;left:50%;width:794px;height:1123px;border:0;transform-origin:top center;transform:translateX(-50%) scale(.3);background:#fff;pointer-events:none}
 .sheet .row{display:flex;align-items:center;gap:6px;padding:10px 12px;flex-wrap:wrap}
-.sheet .row b{flex:1;font-size:15px}
+.sheet .row b{flex:1 1 100%;font-size:15px;overflow-wrap:anywhere}
 .hint{font-size:13px;color:var(--mute);margin:4px 0 0}
 .docedit{width:100%;min-height:420px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:14px;font:14px/1.6 ui-monospace,Menlo,monospace;resize:vertical}
 .docfoot{padding:10px 32px 16px;font-size:13px;color:var(--mute)}

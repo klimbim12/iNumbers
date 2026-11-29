@@ -66,10 +66,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .empty.over{border-color:var(--blue);color:var(--ink)}
 .empty strong{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
 /* 오른쪽 */
-.right{display:grid;grid-template-rows:48px 50px minmax(80px,1fr) 12px auto auto;min-height:0}
-.split{cursor:row-resize;display:grid;place-items:center;border-top:1px solid var(--line);background:var(--bg);touch-action:none;user-select:none;-webkit-user-select:none}
-.split i{width:48px;height:5px;border-radius:3px;background:light-dark(#cfd0d6,#454752);transition:background .15s,width .15s}
-.split:hover i,.split.drag i,.split:focus-visible i{background:var(--blue);width:72px}
+.right{display:grid;grid-template-rows:48px 50px minmax(80px,1fr) 0 auto auto;min-height:0}
+.split{position:relative;z-index:4;height:0;border-top:1px solid var(--line);cursor:row-resize;touch-action:none;user-select:none;-webkit-user-select:none}
+.split::before{content:"";position:absolute;left:0;right:0;top:-6px;height:12px}
+.split i{position:absolute;left:50%;top:-3px;width:48px;margin-left:-24px;height:5px;border-radius:3px;background:var(--blue);opacity:0;transition:opacity .15s}
+.split:hover i,.split.drag i,.split:focus-visible i{opacity:1}
 .split:focus-visible{outline:none}
 .bookbar{display:flex;align-items:center;background:var(--band)}
 .bookbar input{flex:1;height:100%;border:0;background:transparent;text-align:center;font-weight:500}
@@ -115,17 +116,19 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .actions input{height:44px;width:150px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:16px;background:var(--bg)}
 #status{font-size:14px;color:var(--mute);flex-basis:100%;text-align:center;margin:0;min-height:1.4em}
 #status.err{color:#d3412b}
-.proj{display:flex;align-items:center;gap:6px;padding-left:10px;border-left:1px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.08));height:100%}
-.pb{height:36px;border:0;border-radius:8px;background:transparent;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:14px;white-space:nowrap}
-.pb svg{width:19px;height:19px;flex:none}
+.bookbar{position:relative}
+.tools{position:absolute;right:8px;top:0;bottom:0;display:flex;align-items:center;gap:2px}
+.proj{display:flex;align-items:center;gap:2px}
+.pb{position:relative;width:34px;height:34px;border:0;border-radius:8px;background:transparent;display:grid;place-items:center;padding:0;color:light-dark(#4a4f6a,#c9cde0)}
+.pb span{display:none}
+.pb svg{width:18px;height:18px}
 .pb:hover{background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08))}
 .pb.warn{background:light-dark(#fff3d6,#4a3d17)}
-.dirty{font-size:12px;color:light-dark(#8a5a00,#f0c060);white-space:nowrap}
-.dirty::before{content:"●";margin-right:4px}
-@media(max-width:1100px){.pb span{display:none}.pb{padding:0 8px}}
-.hist{display:flex;gap:2px;padding:0 10px;align-self:center;border-left:1px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.08))}
-.hb{width:40px;height:36px;border:0;border-radius:8px;background:transparent;display:grid;place-items:center;color:var(--ink)}
-.hb svg{width:20px;height:20px}
+.dirty{display:none}
+#projsave.unsaved::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#e8a33d}
+.hist{display:flex;gap:2px}
+.hb{width:34px;height:34px;color:light-dark(#4a4f6a,#c9cde0);border:0;border-radius:8px;background:transparent;display:grid;place-items:center;color:var(--ink)}
+.hb svg{width:18px;height:18px}
 .hb:hover:not(:disabled){background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.08))}
 .hb:disabled{opacity:.3;cursor:default}
 .board:focus{outline:none}
@@ -133,7 +136,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 body:not(.placing) .pl-only{display:none!important}
 body.placing .su-only{display:none!important}
 @media(max-width:1000px){.settings{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.settings>div:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}.lay{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){body{overflow:auto}.app{grid-template-columns:minmax(0,1fr);grid-template-rows:42vh 0 auto;height:auto}.vsplit{display:none}.left{border-right:0;border-bottom:1px solid var(--line)}.right{grid-template-rows:48px 50px 60vh 12px auto auto}.settings{grid-template-columns:minmax(0,1fr)}.settings>div{border-left:0;border-top:1px solid var(--line)}.zoom input{width:90px}}
+@media(max-width:700px){body{overflow:auto}.app{grid-template-columns:minmax(0,1fr);grid-template-rows:42vh 0 auto;height:auto}.vsplit{display:none}.left{border-right:0;border-bottom:1px solid var(--line)}.right{grid-template-rows:48px 50px 60vh 0 auto auto}.settings{grid-template-columns:minmax(0,1fr)}.settings>div{border-left:0;border-top:1px solid var(--line)}.zoom input{width:90px}}
 </style>
 <script src="../node_modules/pdfjs-dist/build/pdf.min.js"></script>
 <script src="../node_modules/exceljs/dist/exceljs.min.js"></script>
@@ -166,6 +169,7 @@ body.placing .su-only{display:none!important}
   <section class="right">
     <div class="bookbar">
       <input id="bookname" value="무제 1" aria-label="문서 이름" maxlength="80">
+      <div class="tools">
       <div class="proj">
         <span class="dirty hide" id="dirty">저장 안 됨</span>
         <button class="pb" id="projopen" type="button" title="프로젝트 열기 (⌘O / Ctrl+O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1H7.5a2 2 0 0 0-1.9 1.4L3 19z"/><path d="M3 19l2.6-7.6A2 2 0 0 1 7.5 10H22l-2.7 7.7a2 2 0 0 1-1.9 1.3z"/></svg><span>프로젝트 열기</span></button>
@@ -174,6 +178,7 @@ body.placing .su-only{display:none!important}
       <div class="hist">
         <button class="hb" id="undo" type="button" disabled title="되돌리기 (⌘Z / Ctrl+Z)" aria-label="되돌리기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
         <button class="hb" id="redo" type="button" disabled title="앞으로 (⇧⌘Z / Ctrl+Y)" aria-label="앞으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+      </div>
       </div>
     </div>
     <div class="sheetbar" id="sheetbar"></div>
@@ -746,8 +751,8 @@ function refresh() { renderSheets(); renderSettings(); renderBoard(); renderThum
 const hist = {past:[], future:[]};
 const snapshot = () => ({sheets:JSON.parse(JSON.stringify(sheets)), act});
 let dirty = false;
-function markDirty() { dirty = true; $('#dirty').classList.remove('hide'); }
-function clearDirty() { dirty = false; $('#dirty').classList.add('hide'); $('#projopen').classList.remove('warn'); delete $('#projopen').dataset.sure; }
+function markDirty() { dirty = true; $('#projsave').classList.add('unsaved'); $('#projsave').title = '프로젝트 저장 (⌘S / Ctrl+S) — 저장하지 않은 변경이 있어요'; }
+function clearDirty() { dirty = false; $('#projsave').classList.remove('unsaved'); $('#projsave').title = '프로젝트 저장 (⌘S / Ctrl+S)'; $('#projopen').classList.remove('warn'); delete $('#projopen').dataset.sure; }
 function snap() {
   markDirty();
   hist.past.push(snapshot());
@@ -872,7 +877,7 @@ document.addEventListener('keydown', e => {
 });
 /* ---------- 시트 영역 / 설정 영역 높이 조절 ---------- */
 const split = $('#split'), panel = $('#settingsPanel'), rightCol = $('.right');
-const maxPanel = () => Math.max(0, rightCol.clientHeight - 48 - 50 - 80 - 12 - $('.actions').offsetHeight);
+const maxPanel = () => Math.max(0, rightCol.clientHeight - 48 - 50 - 80 - $('.actions').offsetHeight);
 function setPanel(h, keep) {
   if (h == null) { panel.style.height = ''; split.setAttribute('aria-valuenow', ''); }
   else { h = Math.round(Math.min(maxPanel(), Math.max(0, h))); panel.style.height = h + 'px'; split.setAttribute('aria-valuenow', h); }

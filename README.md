@@ -9,23 +9,15 @@
 | 윈도우 앱 (.exe) | 윈도우에 로그인된 Claude Code·Codex 계정 (API 키 필요 없음) | `문서\iNumbers` |
 | 웹앱 (GitHub Pages) | 설정(톱니바퀴)에 넣은 Anthropic·OpenAI **API 키** | 그 브라우저 안 |
 
-## dmg · exe · 웹앱 만들기 (GitHub가 자동으로)
+## 내려받기
 
-1. GitHub에 새 저장소를 만들고(예: `klimbim12/iNumbers`) 이 폴더를 통째로 올립니다.
-   ```
-   git init && git add . && git commit -m "첫 버전"
-   git branch -M main
-   git remote add origin https://github.com/klimbim12/iNumbers.git
-   git push -u origin main
-   ```
-2. 저장소 **Settings → Pages → Source**를 **GitHub Actions**로 바꿉니다. (웹앱 배포용, 한 번만)
-3. 올리면 **Actions** 탭에서 빌드가 자동으로 돌아갑니다(10분쯤).
-   - **맥 dmg**, **윈도우 exe**: 끝난 작업을 눌러 아래 *Artifacts*에서 내려받습니다.
-   - **웹앱**: `https://klimbim12.github.io/iNumbers/` 에 올라갑니다.
-4. 정식 배포 파일을 Releases에 남기려면 태그를 붙여 올립니다.
-   ```
-   git tag v0.1.0 && git push --tags
-   ```
+- **맥·윈도우 앱**: [Releases](https://github.com/klimbim12/iNumbers/releases/latest)에서 받아요.
+  - 맥 M1·M2·M3·M4: `iNumbers-…-mac-arm64.dmg`
+  - 맥 인텔: `iNumbers-…-mac-x64.dmg`
+  - 윈도우: `iNumbers-…-win-x64.exe`
+- **웹앱**: https://klimbim12.github.io/iNumbers/
+
+`main`에 올릴 때마다 GitHub Actions가 dmg·exe·웹앱을 새로 만들고, `package.json`의 버전으로 릴리스를 올려요. 새 버전을 내려면 `version`을 올리고 올리면 됩니다.
 
 ## 설치할 때
 

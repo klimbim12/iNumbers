@@ -7,7 +7,7 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist:mac": "electron-builder --mac --arm64 --publish never && electron-builder --mac --x64 --publish never",
+    "dist:mac": "electron-builder --mac --arm64 -c.dmg.title=iNumbers-AppleSilicon --publish never && electron-builder --mac --x64 -c.dmg.title=iNumbers-Intel --publish never",
     "dist:win": "electron-builder --win --publish never",
     "build:web": "node scripts/build-web.js"
   },
@@ -34,13 +34,7 @@
     "mac": {
       "category": "public.app-category.education",
       "target": [
-        {
-          "target": "dmg",
-          "arch": [
-            "arm64",
-            "x64"
-          ]
-        }
+        "dmg"
       ],
       "identity": null
     },

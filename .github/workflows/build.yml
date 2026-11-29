@@ -47,11 +47,34 @@ jobs:
           name: ${{ matrix.os }}-installer
           path: ${{ matrix.files }}
           if-no-files-found: error
-      - name: 릴리스에 올리기 (v로 시작하는 태그일 때)
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+
+  release:
+    name: 릴리스 (설치 파일 올리기)
+    needs: desktop
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: ver
+        run: echo "v=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
         with:
-          files: ${{ matrix.files }}
+          path: out
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.v }}
+          target_commitish: ${{ github.sha }}
+          name: iNumbers v${{ steps.ver.outputs.v }}
+          body: |
+            ## 내려받기
+            - **맥 (M1·M2·M3·M4)**: `iNumbers-${{ steps.ver.outputs.v }}-mac-arm64.dmg`
+            - **맥 (인텔)**: `iNumbers-${{ steps.ver.outputs.v }}-mac-x64.dmg`
+            - **윈도우**: `iNumbers-${{ steps.ver.outputs.v }}-win-x64.exe`
+            - **웹앱**: https://klimbim12.github.io/iNumbers/
+
+            서명하지 않은 앱이라 처음 열 때 경고가 나와요. 맥은 오른쪽 클릭 → 열기, 윈도우는 추가 정보 → 실행.
+          files: out/*
+          make_latest: true
 
   web:
     name: 웹앱 (GitHub Pages)

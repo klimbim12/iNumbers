@@ -1,8 +1,8 @@
 {
   "name": "inumbers",
   "productName": "iNumbers",
-  "version": "0.1.0",
-  "description": "교과서 PDF를 Numbers 시트로 배치하고, Claude·ChatGPT로 수업 문서와 활동지를 만드는 앱",
+  "version": "0.2.0",
+  "description": "교과서 PDF 페이지를 시트 칸에 배치해 Numbers(.numbers)·Excel(.xlsx) 파일로 만드는 앱",
   "author": "klimbim12",
   "main": "main.js",
   "scripts": {
@@ -36,7 +36,10 @@
       "target": [
         "dmg"
       ],
-      "identity": null
+      "identity": null,
+      "extendInfo": {
+        "NSAppleEventsUsageDescription": "만든 시트를 Numbers 파일(.numbers)로 저장하려면 Numbers 앱을 제어해야 해요."
+      }
     },
     "dmg": {
       "title": "iNumbers"
